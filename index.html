@@ -28,6 +28,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--text);font-family:var(--serif);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:60}
@@ -341,7 +342,7 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 <script>
 /* ===== 設定 ===== */
 const CONFIG = {
-  API_URL: "",   // 部署 Apps Script 後，把網頁應用程式網址貼在這裡；留空 = 預覽模式
+  API_URL: "https://script.google.com/macros/s/AKfycbzm0Fs036kG2YqUMSd2yG9OHodoox-58CXFQBr_a8myMRIiVtcZlJRZ_bbKlQE_tWb0/exec",   // Apps Script 網頁應用程式網址；留空 = 預覽模式
   WEDDING: "2027-04-03T12:00:00+08:00",
   MAX_FILES: 30,
   MAX_SIDE: 2400
