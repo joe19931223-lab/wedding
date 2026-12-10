@@ -116,7 +116,17 @@ a{color:var(--accent)}
 .film-in .script{display:block;font-family:var(--script);font-size:clamp(2.8rem,6vw,4.4rem);line-height:1.15;color:var(--ink)}
 .film-in .line{margin:.7rem 0 .5rem;font-size:clamp(1.15rem,2.8vw,1.55rem);letter-spacing:.3em;color:var(--accent);font-weight:500}
 .film-in .s2{font-size:clamp(2rem,4.6vw,3rem);color:var(--accent)}
-@media (max-width:759px){.film{grid-template-columns:1fr;gap:28px}.film-photo{width:min(78%,340px)}}
+.film-arc{display:none}
+.film-arc text{fill:var(--ink)}
+.film-arc .t3{font-family:var(--script);font-size:42px}
+.film-arc .t2{font-family:var(--serif);font-size:19px;letter-spacing:.3em;fill:var(--accent);font-weight:500}
+.film-arc .t1{font-family:var(--script);font-size:30px;fill:var(--accent)}
+@media (max-width:759px){
+  .film{--w:min(92vw,380px);grid-template-columns:1fr;gap:0;padding-top:clamp(40px,10vw,64px)}
+  .film-arc{display:block;width:var(--w);aspect-ratio:4/3;margin:0 auto;overflow:visible}
+  .film-photo{width:calc(var(--w)*.75);margin-top:calc(var(--w)*-.375)}
+  .film-in{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.petals,.glow{display:none}.cine-photo,.cine .hero-text>*{animation:none;opacity:1;transform:none}.cine-photo img{animation:none}.rv{opacity:1;transform:none}}
@@ -327,6 +337,12 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 
 <section id="story" class="pearl still">
   <div class="film" aria-label="婚禮主題">
+  <svg class="film-arc rv" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+    <defs><path id="a1" d="M24,300 A176,176 0 0 1 376,300"/><path id="a2" d="M-8,300 A208,208 0 0 1 408,300"/><path id="a3" d="M-46,300 A246,246 0 0 1 446,300"/></defs>
+    <text class="t3"><textPath href="#a3" startOffset="50%" text-anchor="middle">From 20240310</textPath></text>
+    <text class="t2"><textPath href="#a2" startOffset="50%" text-anchor="middle">樵遇幸福，穎得良緣</textPath></text>
+    <text class="t1"><textPath href="#a1" startOffset="50%" text-anchor="middle">Love Forever</textPath></text>
+  </svg>
   <div class="film-photo"><img src="walk.jpg" alt="宥樵與宜穎牽著手走在草地上，相視而笑" width="1400" height="2100"></div>
   <div class="film-in rv">
     <span class="script">From 20240310</span>
