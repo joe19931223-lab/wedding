@@ -272,10 +272,13 @@ input[type=text]:focus,input[type=tel]:focus{outline:2px solid var(--accent);out
 .queue .st{color:var(--muted);white-space:nowrap}
 .queue .ok{color:#2e6b4a}.queue .bad{color:#a3262e}
 .qr{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,5vw,56px);align-items:center;margin-top:clamp(36px,6vw,64px)}
-.qr h3{margin:0 0 .4rem;font-size:1.4rem;color:var(--ink);letter-spacing:.12em}
-.qr p{margin:0;color:var(--muted)}
+.up-intro{text-align:center;margin:-8px 0 2rem;color:var(--muted);text-wrap:balance;line-height:1.9}
+.up-intro b{color:var(--ink)}
+.m-br{display:none}
+.qr h3{text-wrap:balance;margin:0 0 .4rem;font-size:1.4rem;color:var(--ink);letter-spacing:.12em}
+.qr p{margin:0;color:var(--muted);text-wrap:balance;line-height:1.9}
 .qr img{width:clamp(150px,26vw,230px);height:auto;border:1px solid var(--line);border-radius:16px;background:#fff;padding:10px;box-shadow:0 12px 30px rgba(74,46,41,.12)}
-@media (max-width:559px){.qr{grid-template-columns:1fr;text-align:center}.qr img{margin:0 auto}}
+@media (max-width:559px){.m-br{display:inline}.qr{grid-template-columns:1fr;text-align:center}.qr img{margin:0 auto}}
 
 footer{text-align:center;padding:52px 16px calc(52px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem;letter-spacing:.14em}
 footer .script{font-family:var(--script);font-size:2.3rem;line-height:1.1;color:var(--ink);letter-spacing:.01em}
@@ -460,12 +463,12 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 <section id="upload">
   <div class="wrap narrow">
     <div class="sec-title"><span class="script">Share Photos</span><h2>上傳婚禮照片</h2></div>
-    <p style="text-align:center;margin:-8px 0 2rem;color:var(--muted)">讓我們一起蒐集最美回憶！婚禮當天或之後都歡迎上傳照片。<br>發在社群時別忘了 <b style="color:var(--ink)">#AllYouNeedIsLove</b></p>
+    <p class="up-intro">說好的有笑聲、有擁抱、有照片！<br>那天你鏡頭下的每個爆笑、感動、偷拍瞬間，<br class="m-br">都請交給我們！<br>發在社群時別忘了 <b>#宥幸宜生</b></p>
 
     <label class="drop" id="drop" for="files">
       <input id="files" type="file" accept="image/*" multiple>
-      <span class="big">點這裡選擇照片，或把照片拖曳到這裡</span>
-      <small>一次最多 30 張，每張會自動縮到適合傳輸的大小</small>
+      <span class="big">點這裡，把你拍到的精彩交出來！</span>
+      <small>一次最多 30 張，會自動縮到剛剛好的大小</small>
     </label>
     <ul class="queue" id="queue"></ul>
     <p class="err" id="e-upload" hidden></p>
@@ -473,8 +476,8 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 
     <div class="qr">
       <div>
-        <h3>歡迎在此分享照片</h3>
-        <p>把這個 QR Code 給賓客掃描，就能直接上傳當天的精彩瞬間。</p>
+        <h3>同桌夥伴也一起掃起來！</h3>
+        <p>用手機掃一下，隨拍隨傳，<br>今天的每個精彩都不漏接。</p>
       </div>
       <img src="qr.png" alt="前往上傳照片區的 QR code">
     </div>
