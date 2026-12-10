@@ -82,6 +82,8 @@ a{color:var(--accent)}
 @media (max-width:759px){.hero-grid{grid-template-columns:1fr}.arch-wrap{width:min(86%,360px)}}
 
 
+#story{padding-top:0}
+#story .sec-title{margin-top:clamp(36px,6vw,64px)}
 /* ===== 電影感首頁 ===== */
 .cine{min-height:calc(100svh - 60px);display:flex;align-items:center;padding:0;overflow:hidden}
 .cine-photo{position:absolute;top:0;right:0;bottom:0;width:62%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%);opacity:0;animation:fadein 2.2s .1s ease forwards}
@@ -106,14 +108,15 @@ a{color:var(--accent)}
 .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 .petals i{position:absolute;top:-30px;width:14px;height:18px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#fff 0%,#f6dcd8 60%,#e9bfb8 100%);opacity:0;box-shadow:0 1px 3px rgba(150,90,80,.15);animation:petal var(--d) linear infinite;animation-delay:var(--l)}
 @keyframes petal{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}10%{opacity:.85}50%{transform:translate3d(var(--s),55vh,0) rotate(200deg)}100%{opacity:0;transform:translate3d(calc(var(--s) * -.6),115vh,0) rotate(420deg)}}
-.film{position:relative;padding:0;height:clamp(340px,62vw,600px);overflow:hidden;background:#3a2622;isolation:isolate}
-.film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;z-index:-2;transform:scale(1.04)}
-.film::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(58,38,34,.62) 0%,rgba(58,38,34,.18) 55%,rgba(58,38,34,.05) 100%)}
-.film-in{position:absolute;left:0;right:0;top:clamp(22px,4.5vw,48px);text-align:center;color:#fff8f2;padding:0 16px;text-shadow:0 2px 18px rgba(40,22,18,.45)}
-.film-in .script{display:block;font-family:var(--script);font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.1}
-.film-in .line{margin:.4rem 0 0;font-size:clamp(1.05rem,3.2vw,1.5rem);letter-spacing:.2em}
-.film-in .sub{margin:.2rem 0 0;font-size:clamp(.9rem,2.6vw,1.1rem);letter-spacing:.3em;opacity:.9}
-@media (max-width:600px){.film{height:450px}.film>img{object-position:center 0}}
+.film{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,6vw,90px);align-items:center;max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,100px) max(16px,env(safe-area-inset-left,0px));text-align:center}
+.film::after{content:"";position:absolute;left:50%;bottom:0;width:44px;height:1px;background:var(--champ);transform:translateX(-50%)}
+.film-photo{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:2/3;border-radius:200px 200px 18px 18px;overflow:hidden;box-shadow:0 24px 50px rgba(74,46,41,.2);border:8px solid #fff}
+.film-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.03)}
+.film-in{color:var(--ink)}
+.film-in .script{display:block;font-family:var(--script);font-size:clamp(2.8rem,6vw,4.4rem);line-height:1.15;color:var(--ink)}
+.film-in .line{margin:.7rem 0 .5rem;font-size:clamp(1.15rem,2.8vw,1.55rem);letter-spacing:.3em;color:var(--accent);font-weight:500}
+.film-in .s2{font-size:clamp(2rem,4.6vw,3rem);color:var(--accent)}
+@media (max-width:759px){.film{grid-template-columns:1fr;gap:28px}.film-photo{width:min(78%,340px)}}
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.petals,.glow{display:none}.cine-photo,.cine .hero-text>*{animation:none;opacity:1;transform:none}.cine-photo img{animation:none}.rv{opacity:1;transform:none}}
@@ -302,16 +305,6 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
   <p id="countText">距離婚禮還有 <b id="days">--</b> 天</p>
 </div>
 
-<section class="film" aria-label="婚禮主題">
-  <img src="story.jpg" alt="夕陽海邊，宥樵與宜穎相擁" loading="lazy">
-  <div class="film-in rv">
-    <span class="script">Forever &amp; Always</span>
-    <p class="line">宥幸遇見你，宜生都是你。</p>
-    <p class="sub">樵遇幸福，穎得良緣。</p>
-  </div>
-  <div class="petals" aria-hidden="true"></div>
-</section>
-
 <section id="details">
   <div class="wrap">
     <div class="sec-title"><span class="script">Details</span><h2>婚宴資訊</h2></div>
@@ -333,9 +326,17 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 </section>
 
 <section id="story" class="pearl still">
+  <div class="film" aria-label="婚禮主題">
+  <div class="film-photo"><img src="walk.jpg" alt="宥樵與宜穎牽著手走在草地上，相視而笑" width="1400" height="2100"></div>
+  <div class="film-in rv">
+    <span class="script">From 20240310</span>
+    <p class="line">樵遇幸福，穎得良緣</p>
+    <span class="script s2">Love Forever</span>
+  </div>
+  <div class="petals" aria-hidden="true"></div>
+</div>
   <div class="wrap narrow story">
     <div class="sec-title"><span class="script">Our Story</span><h2>我們的故事</h2></div>
-    <div class="story-img"><img src="story.jpg" alt="黃昏海邊，宥樵與宜穎相擁親吻" loading="lazy"></div>
     <p>每一次相遇，都藏著一份剛剛好的幸運。</p>
     <p>人生旅途中，幸運有你們相伴，讓平凡的日子留下許多美好的回憶。</p>
     <p>在茫茫人海中，我們也有幸遇見了彼此。<br>如今，我們即將牽起彼此的手，走進人生的新篇章。</p>
